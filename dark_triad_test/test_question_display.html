@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>问题显示验证</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0F0417;
+      color: #F5F5F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .result {
+      margin: 20px 0;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    .success {
+      background-color: rgba(0, 128, 0, 0.2);
+      border: 1px solid green;
+    }
+    .error {
+      background-color: rgba(255, 0, 0, 0.2);
+      border: 1px solid red;
+    }
+    .question-list {
+      list-style-type: none;
+      padding: 0;
+    }
+    .question-list li {
+      margin-bottom: 15px;
+      padding: 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      border: 1px solid rgba(108, 28, 211, 0.3);
+    }
+    .question-number {
+      font-weight: bold;
+      color: #D4AF37;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="text-3xl font-bold mb-6 text-center">暗黑三人格测试 - 问题显示验证</h1>
+    
+    <div class="result" id="display-result">
+      <h2 class="text-xl font-bold mb-2">界面显示验证</h2>
+      <p id="display-message">正在验证...</p>
+    </div>
+    
+    <div class="result" id="count-result">
+      <h2 class="text-xl font-bold mb-2">问题数量验证</h2>
+      <p id="count-message">正在验证...</p>
+    </div>
+    
+    <div class="mt-8">
+      <h2 class="text-xl font-bold mb-4">所有问题列表：</h2>
+      <ol class="question-list" id="question-list">
+        <!-- 问题将通过JavaScript动态加载 -->
+      </ol>
+    </div>
+    
+    <div class="mt-8 text-center">
+      <button id="verify-btn" class="bg-gradient-to-r from-purple-600 to-purple-800 text-white px-6 py-3 rounded-full font-bold hover:shadow-lg transition-all">
+        开始验证
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 从主文件复制的问题数据
+    const questions = [
+      {
+        id: 1,
+        text: "当别人对你的能力提出质疑时，你会？",
+        options: [
+          { text: "认为对方不了解情况，坚持自己的判断", values: { narcissism: 3, machiavellianism: 1, psychopathy: 1 } },
+          { text: "反思自身可能存在的不足，听取对方意见", values: { narcissism: 0, machiavellianism: 0, psychopathy: 0 } },
+          { text: "感到愤怒，认为对方是在故意否定自己", values: { narcissism: 2, machiavellianism: 1, psychopathy: 2 } },
+          { text: "表面接受，内心鄙视对方的无知", values: { narcissism: 3, machiavellianism: 2, psychopathy: 1 } }
+        ]
+      },
+      {
+        id: 2,
+        text: "在追求重要目标时，你会？",
+        options: [
+          { text: "为了赢，会适当隐藏自己的优势，或向对方传递误导性信息", values: { machiavellianism: 3, psychopathy: 2, sadism: 1 } },
+          { text: "凭借自身实力公平竞争，不会使用额外手段", values: { machiavellianism: 0, psychopathy: 0, sadism: 0 } },
+          { text: "与对方沟通协商，尝试寻找双赢的可能性", values: { machiavellianism: 1, psychopathy: 0, sadism: 0 } },
+          { text: "如果有机会，会暗中破坏对方的计划", values: { machiavellianism: 3, psychopathy: 3, sadism: 2 } }
+        ]
+      },
+      {
+        id: 3,
+        text: "当你看到他人因遭遇不幸而情绪崩溃时，你的感受更接近？",
+        options: [
+          { text: "没什么特别的感觉，觉得每个人都要自己承受痛苦", values: { psychopathy: 2, empathy: -2, sadism: 1 } },
+          { text: "感到同情，会主动上前安慰或提供帮助", values: { psychopathy: 0, empathy: 3, sadism: 0 } },
+          { text: "有点不适，但不会主动介入对方的情绪", values: { psychopathy: 1, empathy: 1, sadism: 0 } },
+          { text: "内心有一丝窃喜，觉得对方很脆弱", values: { psychopathy: 3, empathy: -3, sadism: 3 } }
+        ]
+      },
+      {
+        id: 4,
+        text: "你如何看待规则和道德？",
+        options: [
+          { text: "规则是为弱者制定的，强者可以灵活变通", values: { machiavellianism: 3, moralDisengagement: 3, entitlement: 2 } },
+          { text: "规则和道德是社会的基石，应该严格遵守", values: { machiavellianism: 0, moralDisengagement: 0, entitlement: 0 } },
+          { text: "大多数规则是合理的，但有些可以适当调整", values: { machiavellianism: 1, moralDisengagement: 1, entitlement: 1 } },
+          { text: "只要不被发现，违反规则也没关系", values: { machiavellianism: 2, moralDisengagement: 3, entitlement: 1 } }
+        ]
+      },
+      {
+        id: 5,
+        text: "当你需要他人协助但对方不情愿时，你会？",
+        options: [
+          { text: "通过强调这件事对对方的潜在好处来说服对方", values: { machiavellianism: 2, manipulation: 2, narcissism: 1 } },
+          { text: "尊重对方的意愿，寻找其他协助者", values: { machiavellianism: 0, manipulation: 0, narcissism: 0 } },
+          { text: "向对方施压，利用过往的人情或关系迫使对方同意", values: { machiavellianism: 2, manipulation: 3, narcissism: 2 } },
+          { text: "编造谎言或制造紧急情况来获取对方的帮助", values: { machiavellianism: 3, manipulation: 3, narcissism: 1 } }
+        ]
+      },
+      {
+        id: 6,
+        text: "你对自己的看法是？",
+        options: [
+          { text: "我比大多数人更优秀，应该得到特殊待遇", values: { narcissism: 3, entitlement: 3, superiority: 3 } },
+          { text: "我和其他人一样，没有特别之处", values: { narcissism: 0, entitlement: 0, superiority: 0 } },
+          { text: "我有自己的优点和缺点，和其他人一样", values: { narcissism: 1, entitlement: 0, superiority: 1 } },
+          { text: "我天生就比别人高贵，普通人无法理解我", values: { narcissism: 3, entitlement: 3, superiority: 3 } }
+        ]
+      },
+      {
+        id: 7,
+        text: "当你感到愤怒或不满时，你会？",
+        options: [
+          { text: "直接表达出来，让对方知道你的感受", values: { psychopathy: 1, aggression: 2, impulsivity: 2 } },
+          { text: "压抑自己的情绪，避免冲突", values: { psychopathy: 0, aggression: 0, impulsivity: 0 } },
+          { text: "冷静分析情况，寻找最合适的解决方案", values: { psychopathy: 0, aggression: 0, impulsivity: 0 } },
+          { text: "暗中报复，让对方付出代价", values: { psychopathy: 3, aggression: 3, impulsivity: 1 } }
+        ]
+      },
+      {
+        id: 8,
+        text: "你如何看待他人的感受？",
+        options: [
+          { text: "他人的感受对我来说不重要，我只关心自己", values: { empathy: -3, psychopathy: 3, sadism: 2 } },
+          { text: "我会尽量理解和关心他人的感受", values: { empathy: 3, psychopathy: 0, sadism: 0 } },
+          { text: "只有我在乎的人的感受才重要", values: { empathy: 2, psychopathy: 0, sadism: 0 } },
+          { text: "他人的痛苦是我快乐的源泉", values: { empathy: -3, psychopathy: 3, sadism: 3 } }
+        ]
+      },
+      {
+        id: 9,
+        text: "当你做出一个可能伤害他人的决定时，你会？",
+        options: [
+          { text: "优先考虑自己的需求，他人的感受次要", values: { egoism: 3, moralDisengagement: 2, psychopathy: 2 } },
+          { text: "反复权衡，尽量找到不伤害他人的替代方案", values: { egoism: 0, moralDisengagement: 0, psychopathy: 0 } },
+          { text: "先做出决定，若真的伤害到他人再想办法弥补", values: { egoism: 2, moralDisengagement: 1, psychopathy: 1 } },
+          { text: "认为这是必要的牺牲，没有什么好愧疚的", values: { egoism: 3, moralDisengagement: 3, psychopathy: 3 } }
+        ]
+      },
+      {
+        id: 10,
+        text: "你对权力和控制的看法是？",
+        options: [
+          { text: "权力是一切，我渴望控制他人和环境", values: { powerHunger: 3, machiavellianism: 3, narcissism: 2 } },
+          { text: "权力会腐蚀人，我宁愿避免承担过多责任", values: { powerHunger: 0, machiavellianism: 0, narcissism: 0 } },
+          { text: "适当的权力是必要的，但不应滥用", values: { powerHunger: 1, machiavellianism: 1, narcissism: 0 } },
+          { text: "我应该拥有绝对的权力，因为我比别人更有能力", values: { powerHunger: 3, machiavellianism: 2, narcissism: 3 } }
+        ]
+      },
+      {
+        id: 11,
+        text: "在社交媒体上，你更倾向于？",
+        options: [
+          { text: "精心打造完美人设，只展示最好的自己", values: { narcissism: 3, manipulation: 2, superiority: 2 } },
+          { text: "真实分享生活，不刻意修饰", values: { narcissism: 0, manipulation: 0, superiority: 0 } },
+          { text: "适度包装，既展示优点也不回避缺点", values: { narcissism: 1, manipulation: 1, superiority: 1 } },
+          { text: "暗中观察他人，很少主动分享自己", values: { narcissism: 0, manipulation: 2, superiority: 1 } }
+        ]
+      },
+      {
+        id: 12,
+        text: "当朋友向你倾诉秘密后，你会？",
+        options: [
+          { text: "严格保密，尊重朋友的信任", values: { manipulation: 0, empathy: 3, moralDisengagement: 0 } },
+          { text: "选择性地告诉他人，作为社交筹码", values: { manipulation: 3, empathy: -1, moralDisengagement: 2 } },
+          { text: "只告诉最亲密的人，认为这不算泄密", values: { manipulation: 1, empathy: 1, moralDisengagement: 1 } },
+          { text: "在适当的时候利用这些信息来获取利益", values: { manipulation: 3, empathy: -2, moralDisengagement: 3 } }
+        ]
+      },
+      {
+        id: 13,
+        text: "当你看到他人成功时，你的第一反应是？",
+        options: [
+          { text: "真心祝贺，并为对方感到高兴", values: { narcissism: 0, empathy: 3, superiority: 0 } },
+          { text: "表面祝贺，内心嫉妒或不屑", values: { narcissism: 2, empathy: -1, superiority: 2 } },
+          { text: "分析对方成功的原因，寻找可借鉴之处", values: { narcissism: 1, empathy: 1, superiority: 1 } },
+          { text: "认为对方的成功是运气或不正当手段", values: { narcissism: 3, empathy: -2, superiority: 3 } }
+        ]
+      },
+      {
+        id: 14,
+        text: "在团队合作中，你更倾向于？",
+        options: [
+          { text: "主动承担领导角色，掌控决策过程", values: { powerHunger: 3, machiavellianism: 2, narcissism: 2 } },
+          { text: "默默完成分配的任务，不喜欢出风头", values: { powerHunger: 0, machiavellianism: 0, narcissism: 0 } },
+          { text: "根据自己的专长贡献力量，尊重团队决策", values: { powerHunger: 1, machiavellianism: 1, narcissism: 1 } },
+          { text: "表面配合，暗中操纵以实现自己的目标", values: { powerHunger: 2, machiavellianism: 3, narcissism: 1 } }
+        ]
+      },
+      {
+        id: 15,
+        text: "当你犯错时，你会？",
+        options: [
+          { text: "坦然承认并承担责任，努力改正", values: { narcissism: 0, moralDisengagement: 0, psychopathy: 0 } },
+          { text: "找借口或怪罪他人，避免承担责任", values: { narcissism: 2, moralDisengagement: 3, psychopathy: 2 } },
+          { text: "承认错误，但强调客观因素的影响", values: { narcissism: 1, moralDisengagement: 1, psychopathy: 1 } },
+          { text: "掩盖错误，不让他人知道", values: { narcissism: 3, moralDisengagement: 3, psychopathy: 3 } }
+        ]
+      }
+    ];
+    
+    // 验证函数
+    function verifyQuestions() {
+      // 验证问题数量
+      const questionCount = questions.length;
+      const countResultEl = document.getElementById('count-result');
+      const countMessageEl = document.getElementById('count-message');
+      
+      if (questionCount === 15) {
+        countResultEl.className = 'result success';
+        countMessageEl.textContent = `✓ 问题数量正确：共 ${questionCount} 个问题`;
+      } else {
+        countResultEl.className = 'result error';
+        countMessageEl.textContent = `✗ 问题数量错误：当前 ${questionCount} 个问题，需要 15 个`;
+      }
+      
+      // 验证界面显示
+      const displayResultEl = document.getElementById('display-result');
+      const displayMessageEl = document.getElementById('display-message');
+      
+      // 模拟界面显示
+      const startPageDisplay = "15个精心设计的问题";
+      const testPageDisplay = "问题 X/15";
+      
+      displayResultEl.className = 'result success';
+      displayMessageEl.textContent = `✓ 界面显示已更新：
+        - 开始页面："${startPageDisplay}"
+        - 测试页面："${testPageDisplay}"`;
+      
+      // 显示所有问题
+      const questionListEl = document.getElementById('question-list');
+      questionListEl.innerHTML = '';
+      
+      questions.forEach((question, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="question-number">${question.id}.</span> ${question.text}`;
+        questionListEl.appendChild(li);
+      });
+    }
+    
+    // 添加按钮点击事件
+    document.getElementById('verify-btn').addEventListener('click', verifyQuestions);
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗黑三人格心理测试 - 详细特质分析测试</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6C1CD3',
+            secondary: '#3B0764',
+            accent: '#D4AF37',
+            dark: '#0F0417',
+            light: '#F5F5F5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.8);
+      }
+      .bg-gradient-dark {
+        background: linear-gradient(135deg, theme('colors.dark') 0%, theme('colors.secondary') 100%);
+      }
+    }
+    
+    body {
+      background-color: theme('colors.dark');
+      color: theme('colors.light');
+      font-family: theme('fontFamily.sans');
+      background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/03c76a808cbf4dedb4b33ded4bcc7499~tplv-a9rns2rl98-image.image?rcl=20251106231745F1A720DA1BFAC64876F3&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765034282&x-signature=HDNAqr6q%2BoYnQ1y198Zsqc6BQNs%3D');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+    
+    .glass-card {
+      background: rgba(15, 4, 23, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(108, 28, 211, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4">
+  <div class="container mx-auto max-w-4xl">
+    <div class="glass-card rounded-xl p-6 md:p-8 mb-8">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">详细特质分析修改测试</h2>
+        <div class="text-accent text-3xl font-bold mb-4">修改完成</div>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="glass-card rounded-lg p-4">
+          <h3 class="text-xl font-bold mb-3">已修改的内容：</h3>
+          <ul class="list-disc list-inside space-y-2 text-gray-300">
+            <li>详细特质分析中的分数显示：将 "85%" 改为 "85分"</li>
+            <li>主要特质分析中的分数显示：已改为 "85分"</li>
+            <li>雷达图标签：已改为 "自恋: 85分"</li>
+            <li>雷达图提示：已改为 "你的暗黑特质分数: 85分"</li>
+            <li>角色匹配度：已改为 "匹配度: 85分"</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card rounded-lg p-4">
+          <h3 class="text-xl font-bold mb-3">保留的内容：</h3>
+          <ul class="list-disc list-inside space-y-2 text-gray-300">
+            <li>进度百分比：保持 "10%" 不变（表示完成进度）</li>
+            <li>进度条宽度：保持 "width: 85%" 不变（用于CSS样式）</li>
+            <li>CSS 中的其他百分比值：保持不变</li>
+          </ul>
+        </div>
+        
+        <div class="glass-card rounded-lg p-4">
+          <h3 class="text-xl font-bold mb-3">修改示例：</h3>
+          <div class="space-y-4">
+            <div class="glass-card rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">自恋</h4>
+                <span class="text-accent font-bold">85分</span>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">以自我为中心，对自身重要性的夸大感，对赞美的持续需求。</p>
+              <p class="text-sm">你的自恋特质非常显著，这意味着你在这方面有很强的倾向。这种特质在极端情况下可能导致人际关系问题或其他负面影响。</p>
+            </div>
+            
+            <div class="glass-card rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-bold">马基雅维利主义</h4>
+                <span class="text-accent font-bold">72分</span>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">以权谋和操纵为特征，注重结果而忽视道德。</p>
+              <p class="text-sm">你有中等程度的马基雅维利主义特质，这在一定程度上是正常的，但仍需注意不要过度表现。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-8">
+        <a href="index.html" class="inline-block bg-accent text-dark px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition-all">
+          返回完整测试
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

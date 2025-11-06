@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗黑人格测试 - 新称呼测试</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6E2B77', // 深紫色
+            secondary: '#A64AC9', // 紫色
+            accent: '#D4AF37', // 金色
+            dark: '#1A1A2E', // 深色背景
+            'dark-light': '#16213E', // 稍亮的深色
+            'text-light': '#F5F5F5', // 浅色文本
+            'text-dark': '#1A1A2E', // 深色文本
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(166, 74, 201, 0.5)' },
+              '100%': { boxShadow: '0 0 20px rgba(166, 74, 201, 0.8), 0 0 30px rgba(166, 74, 201, 0.6)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .text-shadow-lg {
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5), 0 0 10px rgba(212, 175, 55, 0.5);
+      }
+      .bg-glass {
+        background: rgba(26, 26, 46, 0.7);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .border-glass {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark text-text-light min-h-screen">
+  <!-- 背景装饰 -->
+  <div class="fixed inset-0 z-0 opacity-10">
+    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-primary rounded-full filter blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary rounded-full filter blur-3xl"></div>
+    <div class="absolute top-1/2 right-1/3 w-40 h-40 bg-accent rounded-full filter blur-3xl"></div>
+  </div>
+
+  <div class="container mx-auto px-4 py-8 relative z-10">
+    <header class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4 text-shadow-lg">
+        <span class="text-accent">暗黑人格测试</span> - 新称呼测试
+      </h1>
+      <p class="text-lg text-gray-300 max-w-2xl mx-auto">
+        测试30种暗黑人格称呼的显示效果和趣味性
+      </p>
+    </header>
+
+    <main class="max-w-4xl mx-auto">
+      <!-- 称呼展示区 -->
+      <section class="mb-16">
+        <div class="bg-glass border-glass rounded-xl p-6 shadow-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- 原有的10个称呼 -->
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">👑</div>
+              <h3 class="font-bold">自恋型操纵者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">🕶️</div>
+              <h3 class="font-bold">冷酷谋略家</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">😈</div>
+              <h3 class="font-bold">无情施虐者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">👑</div>
+              <h3 class="font-bold">傲慢帝王</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">🎭</div>
+              <h3 class="font-bold">权谋操纵者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">🔥</div>
+              <h3 class="font-bold">暴虐狂徒</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">⚡</div>
+              <h3 class="font-bold">冲动型反社会者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">⚖️</div>
+              <h3 class="font-bold">道德虚无主义者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">🌟</div>
+              <h3 class="font-bold">自我中心的优越者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80">
+              <div class="text-accent text-3xl mb-2">🏰</div>
+              <h3 class="font-bold">权力饥渴的阴谋家</h3>
+            </div>
+            
+            <!-- 新增的20个称呼 -->
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">😎</div>
+              <h3 class="font-bold">人间清醒拽王</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">💥</div>
+              <h3 class="font-bold">疯批美人/帅哥</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">😂</div>
+              <h3 class="font-bold">乐子人本乐</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🤥</div>
+              <h3 class="font-bold">道德绑架大师</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">👸</div>
+              <h3 class="font-bold">公主病晚期患者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🍵</div>
+              <h3 class="font-bold">绿茶/红茶专业户</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">😈</div>
+              <h3 class="font-bold">地狱笑话爱好者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🤴</div>
+              <h3 class="font-bold">普信天花板</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">💎</div>
+              <h3 class="font-bold">精致利己主义者</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🏆</div>
+              <h3 class="font-bold">职场卷王</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🔧</div>
+              <h3 class="font-bold">人间扳手</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🤝</div>
+              <h3 class="font-bold">PUA大师</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">📚</div>
+              <h3 class="font-bold">凡尔赛文学代表</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2"> briefcase</div>
+              <h3 class="font-bold">职场老油条</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">😠</div>
+              <h3 class="font-bold">暴躁老哥/老姐</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">⌨️</div>
+              <h3 class="font-bold">键盘侠本侠</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🌸</div>
+              <h3 class="font-bold">白莲花专业户</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">👑</div>
+              <h3 class="font-bold">办公室甄嬛</h3>
+            </div>
+            <div class="p-4 bg-dark-light rounded-lg text-center transform transition-transform hover:scale-105 hover:bg-opacity-80 animate-pulse-slow">
+              <div class="text-accent text-3xl mb-2">🦴</div>
+              <h3 class="font-bold">反骨仔</h3>
+            </div>
+          </div>
+          
+          <div class="mt-8 text-center">
+            <p class="text-gray-300 mb-4">新称呼特点：</p>
+            <ul class="list-disc list-inside text-left max-w-md mx-auto text-gray-300">
+              <li>结合网络流行语，更具网感</li>
+              <li>增加趣味性和槽点</li>
+              <li>涵盖更多生活场景（职场、社交等）</li>
+              <li>更贴近年轻人的表达方式</li>
+              <li>保留暗黑特质的核心含义</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 测试按钮 -->
+      <section class="text-center">
+        <a href="index.html" class="inline-block bg-accent hover:bg-opacity-80 text-text-dark font-bold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105 animate-glow">
+          开始正式测试 <i class="fa fa-arrow-right ml-2"></i>
+        </a>
+      </section>
+    </main>
+
+    <footer class="mt-16 text-center text-gray-400 text-sm">
+      <p>© 2025 暗黑人格测试 | 仅供娱乐，非专业心理评估</p>
+    </footer>
+  </div>
+
+  <script>
+    // 页面加载动画
+    document.addEventListener('DOMContentLoaded', () => {
+      // 添加一些简单的动画效果
+      const cards = document.querySelectorAll('.bg-dark-light');
+      cards.forEach((card, index) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+    });
+  </script>
+</body>
+</html>

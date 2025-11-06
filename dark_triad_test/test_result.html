@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>暗黑三人格心理测试 - 结果预览</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6C1CD3',
+            secondary: '#3B0764',
+            accent: '#D4AF37',
+            dark: '#0F0417',
+            light: '#F5F5F5'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+      }
+      .text-shadow-lg {
+        text-shadow: 0 4px 8px rgba(0,0,0,0.8);
+      }
+      .bg-gradient-dark {
+        background: linear-gradient(135deg, theme('colors.dark') 0%, theme('colors.secondary') 100%);
+      }
+    }
+    
+    body {
+      background-color: theme('colors.dark');
+      color: theme('colors.light');
+      font-family: theme('fontFamily.sans');
+      background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/03c76a808cbf4dedb4b33ded4bcc7499~tplv-a9rns2rl98-image.image?rcl=20251106231745F1A720DA1BFAC64876F3&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1765034282&x-signature=HDNAqr6q%2BoYnQ1y198Zsqc6BQNs%3D');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      background-blend-mode: overlay;
+    }
+    
+    .glass-card {
+      background: rgba(15, 4, 23, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(108, 28, 211, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+  <div class="container mx-auto max-w-4xl">
+    <div class="glass-card rounded-xl p-6 md:p-8">
+      <div class="text-center mb-6">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">你的暗黑人格分析报告</h2>
+        <div id="dark-title" class="text-accent text-5xl md:text-6xl font-bold mb-6 text-center text-shadow-lg">自恋型操纵者</div>
+        <p class="text-gray-300">探索你内心深处的黑暗特质</p>
+      </div>
+      
+      <div class="text-center mt-8">
+        <p class="text-gray-400 mb-4">称呼文字已成功放大为最显著的元素</p>
+        <a href="index.html" class="inline-block bg-accent text-dark px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition-all">
+          返回完整测试
+        </a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
